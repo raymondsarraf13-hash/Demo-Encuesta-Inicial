@@ -273,28 +273,22 @@
   .slider-ticks{display:flex;justify-content:space-between;margin-top:6px;padding:0 2px}
   .slider-ticks span{font-size:11px;color:var(--neutral);width:1px}
 
-  /* Ranking (Q24) */
-  .rank-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
-  .rank-item{
-    display:flex;align-items:center;gap:14px;
+  /* Ranking (Q24) — selects 1–4 únicos */
+  .rank-priority-list{display:flex;flex-direction:column;gap:10px;margin:0;padding:0}
+  .rank-priority-row{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    flex-wrap:wrap;
     background:#fff;border:1.5px solid var(--neutral);border-radius:12px;
-    padding:14px 16px;cursor:grab;
-    transition:transform .2s var(--t), box-shadow .2s var(--t), border-color .2s var(--t), background .2s var(--t);
+    padding:12px 14px;
+    transition:border-color .2s var(--t), background .2s var(--t);
   }
-  .rank-item:hover{border-color:var(--secondary);background:#FAFBFC}
-  .rank-item.dragging{opacity:.45;cursor:grabbing}
-  .rank-item.over{border-color:var(--accent);background:#FFF7EE;transform:scale(1.005)}
-  .rank-num{
-    flex:0 0 auto;width:30px;height:30px;border-radius:50%;
-    background:var(--primary);color:#fff;display:grid;place-items:center;
-    font-weight:700;font-size:14px;box-shadow:var(--shadow-sm);
-    transition:background .2s var(--t);
+  .rank-priority-row:hover{border-color:var(--secondary);background:#FAFBFC}
+  .rank-priority-name{
+    flex:1;font-size:15px;font-weight:500;color:var(--ink);
+    line-height:1.4;min-width:min(100%,200px);
   }
-  .rank-item:nth-child(1) .rank-num{background:var(--accent)}
-  .rank-name{flex:1;font-size:15px;font-weight:500;color:var(--ink)}
-  .rank-grip{
-    flex:0 0 auto;color:var(--neutral);font-size:18px;line-height:1;letter-spacing:-2px;
-    user-select:none;
+  .rank-priority-row .select{
+    flex:0 0 auto;width:auto;min-width:72px;max-width:120px;padding-right:36px;
   }
   .rank-help{font-size:13px;color:var(--ink-soft);margin:0 0 12px}
 
@@ -417,8 +411,8 @@
   <section class="screen is-active" id="screen-welcome">
     <div class="card welcome">
       <div class="welcome-eyebrow">Encuesta inicial</div>
-      <h1>Conocer cómo llevas hoy<br><span>el control financiero</span> de tu empresa.</h1>
-      <p>Esta encuesta nos ayuda a entender tu situación actual y a preparar una propuesta verdaderamente útil para ti. Tus respuestas son privadas y solo serán vistas por el equipo de RAI.</p>
+      <h1>Queremos conocer cómo llevas hoy<br><span>el control financiero</span> de tu empresa.</h1>
+      <p>Esta encuesta nos ayuda a entender la situación actual de la empresa y a preparar una propuesta hecha a la medida para ti. Tus respuestas son privadas y solo serán vistas por el equipo de RAI.</p>
       <div class="meta-pills">
         <span class="pill"><span class="pill-dot"></span>~5–7 minutos</span>
         <span class="pill"><span class="pill-dot"></span>25 preguntas</span>
@@ -438,7 +432,7 @@
           <div class="section-num">01</div>
           <div>
             <h2 class="section-title">Datos de contacto</h2>
-            <p class="section-sub">Antes de comenzar, me gustaría conocerte. Por favor ayúdame con lo siguiente.</p>
+            <p class="section-sub">Antes de comenzar, me gustaría conocerte. Por favor ayúdame a completar la siguiente información.</p>
           </div>
         </div>
       </div>
@@ -499,7 +493,7 @@
 
       <div class="card">
         <div class="q">
-          <label class="q-label" for="industria">¿A qué industria se dedica la empresa?</label>
+          <label class="q-label" for="industria">¿A qué industria pertenece la empresa? <span style="color:var(--accent)">*</span></label>
           <select class="select" id="industria" name="industria">
             <option value="">— Selecciona una opción —</option>
             <option>Agricultura, ganadería y pesca</option>
@@ -545,7 +539,7 @@
 
       <div class="card">
         <div class="q">
-          <label class="q-label">¿La empresa cuenta con área de finanzas interna?</label>
+          <label class="q-label">¿La empresa cuenta con área de finanzas interna? <span style="color:var(--accent)">*</span></label>
           <div class="opts row">
             <label class="opt" style="flex:1;min-width:140px">
               <input type="radio" name="finanzas_internas" value="Sí" data-target="block-finanzas-si">
@@ -590,7 +584,7 @@
 
       <div class="card">
         <div class="q">
-          <label class="q-label">¿Cuántos movimientos o registros (entradas y salidas) de dinero estimas se generan al mes?</label>
+          <label class="q-label">¿Cuántos movimientos o registros (entradas y salidas) de dinero estimas se generan al mes? <span style="color:var(--accent)">*</span></label>
           <div class="opts">
             <label class="opt"><input type="radio" name="movimientos_mes" value="Menos de 50"><span class="mark"></span><span class="opt-label">Menos de 50</span></label>
             <label class="opt"><input type="radio" name="movimientos_mes" value="50 - 200"><span class="mark"></span><span class="opt-label">50 - 200</span></label>
@@ -602,7 +596,7 @@
 
       <div class="card">
         <div class="q">
-          <label class="q-label">¿Qué herramienta(s) son las que más utilizan para llevar el control financiero?</label>
+          <label class="q-label">¿Qué herramienta(s) son las que más utilizan para llevar el control financiero? <span style="color:var(--accent)">*</span></label>
           <div class="opts">
             <label class="opt check"><input type="checkbox" name="herramientas" value="Excel"><span class="mark"></span><span class="opt-label">Excel</span></label>
             <label class="opt check" data-toggle="office-detalle"><input type="checkbox" name="herramientas" value="Otras herramientas de Microsoft Office"><span class="mark"></span><span class="opt-label">Otras herramientas de Microsoft Office</span></label>
@@ -616,7 +610,7 @@
 
       <div class="card">
         <div class="q">
-          <label class="q-label">¿Quién se encarga de llevar el control formal de los registros financieros?</label>
+          <label class="q-label">¿Quién se encarga de llevar el control formal de los registros financieros? <span style="color:var(--accent)">*</span></label>
           <p class="q-help">Por ejemplo: cuentas por cobrar, cuentas por pagar, facturación, gastos, pagos de impuestos, etc.</p>
           <div class="opts">
             <label class="opt"><input type="radio" name="control_registros" value="Yo mismo"><span class="mark"></span><span class="opt-label">Yo mismo</span></label>
@@ -630,7 +624,7 @@
 
       <div class="card">
         <div class="q">
-          <label class="q-label">¿Tienen operaciones en diferentes monedas?</label>
+          <label class="q-label">¿Tienen operaciones en diferentes monedas? <span style="color:var(--accent)">*</span></label>
           <div class="opts">
             <label class="opt"><input type="radio" name="monedas" value="Solo MXN"><span class="mark"></span><span class="opt-label">No, solo MXN</span></label>
             <label class="opt" data-toggle="monedas-detalle"><input type="radio" name="monedas" value="Sí"><span class="mark"></span><span class="opt-label">Sí</span></label>
@@ -639,7 +633,7 @@
         </div>
 
         <div class="q">
-          <label class="q-label">¿Cuántas cuentas de banco tiene la empresa?</label>
+          <label class="q-label">¿Cuántas cuentas de banco tiene la empresa? <span style="color:var(--accent)">*</span></label>
           <div class="opts row">
             <label class="opt" style="flex:1;min-width:120px"><input type="radio" name="cuentas_banco" value="1"><span class="mark"></span><span class="opt-label">1</span></label>
             <label class="opt" style="flex:1;min-width:120px"><input type="radio" name="cuentas_banco" value="2"><span class="mark"></span><span class="opt-label">2</span></label>
@@ -662,7 +656,7 @@
           <div class="section-num">03</div>
           <div>
             <h2 class="section-title">Visibilidad, calidad, trazabilidad y planeación</h2>
-            <p class="section-sub">Hablemos de la claridad que tienes sobre la información financiera para tomar decisiones día a día.</p>
+            <p class="section-sub">Hablemos de la claridad que tienes sobre la información financiera para tomar decisiones en el día a día.</p>
           </div>
         </div>
       </div>
@@ -674,10 +668,10 @@
           <label class="q-label">Ingresos — ¿cuándo y cuánto está facturando la empresa?</label>
         </div>
         <div class="q slider-q" data-name="q9_egresos" data-left="Poca claridad" data-right="Mucha claridad">
-          <label class="q-label">Egresos — ¿cuándo, cuánto y por qué conceptos está pagando la empresa?</label>
+          <label class="q-label">Egresos — ¿cuándo, cuánto y qué conceptos está pagando la empresa?</label>
         </div>
         <div class="q slider-q" data-name="q10_margen" data-left="Poca claridad" data-right="Mucha claridad">
-          <label class="q-label">Margen operativo — ¿cuál es el margen por producto, cliente y/o servicio?</label>
+          <label class="q-label">Margen operativo — ¿detalle de la segmentación del margen por producto, cliente y/o servicio?</label>
         </div>
         <div class="q slider-q" data-name="q11_cxp" data-left="Poca claridad" data-right="Mucha claridad">
           <label class="q-label">Cuentas por Pagar — ¿a quién le debe la empresa, cuánto y desde cuándo?</label>
@@ -691,30 +685,30 @@
       </div>
 
       <div class="card">
-        <div class="group-title">Eficiencia de la planeación financiera (0–10)</div>
+        <div class="group-title">Eficiencia y eficiencia de la planeación financiera (0–10)</div>
 
         <div class="q slider-q" data-name="q14_programacion_pagos" data-left="Poco eficiente" data-right="Muy eficiente">
-          <label class="q-label">Programación de pagos y compromisos — ¿existe planeación y seguimiento formal?</label>
+          <label class="q-label">Programación de pagos y compromisos</label>
         </div>
         <div class="q slider-q" data-name="q15_riesgo_liquidez" data-left="Poco eficiente" data-right="Muy eficiente">
           <label class="q-label">Anticipación ante potenciales riesgos de liquidez</label>
         </div>
         <div class="q slider-q" data-name="q16_presupuestos" data-left="Poco eficiente" data-right="Muy eficiente">
-          <label class="q-label">Presupuestos — ¿se dedica tiempo a planeación y seguimiento formal?</label>
+          <label class="q-label">Planeación de presupuestos</label>
         </div>
       </div>
 
       <div class="card">
-        <div class="group-title">Control y confianza (0–10)</div>
+        <div class="group-title">Gobierno corporativo (0–10)</div>
 
         <div class="q slider-q" data-name="q17_gastos_no_autorizados" data-left="Poco control" data-right="Mucho control">
           <label class="q-label">¿Qué tanto control tienen para detectar gastos no autorizados o dinero que no puedan rastrear?</label>
         </div>
         <div class="q slider-q" data-name="q18_confianza_info" data-left="Poca confianza" data-right="Mucha confianza">
-          <label class="q-label">¿Qué tanta confianza te da la información financiera que recibes para tomar decisiones?</label>
+          <label class="q-label">¿Qué tanta confianza te da la información financiera que recibes de tu equipo para tomar decisiones?</label>
         </div>
         <div class="q slider-q" data-name="q19_gobierno_corp" data-left="Poca" data-right="Mucha">
-          <label class="q-label">¿Qué tanta visibilidad y control tienen sobre el gobierno corporativo (autorizaciones y registro de información)?</label>
+          <label class="q-label">¿Qué tanta visibilidad y control tienen sobre quién autoriza y registra la información?</label>
         </div>
       </div>
 
@@ -776,30 +770,46 @@
 
       <div class="card">
         <div class="q">
-          <label class="q-label">Ordena por prioridad — arrastra para reordenar (1 = mayor prioridad).</label>
-          <p class="rank-help">Arrástralas hacia arriba o abajo según la importancia que tengan para ti.</p>
-          <ul class="rank-list" id="rank-list">
-            <li class="rank-item" draggable="true" data-value="Visibilidad en tiempo real">
-              <span class="rank-num">1</span>
-              <span class="rank-name">Visibilidad en tiempo real</span>
-              <span class="rank-grip">⋮⋮</span>
-            </li>
-            <li class="rank-item" draggable="true" data-value="Calidad del dato">
-              <span class="rank-num">2</span>
-              <span class="rank-name">Calidad del dato</span>
-              <span class="rank-grip">⋮⋮</span>
-            </li>
-            <li class="rank-item" draggable="true" data-value="Trazabilidad">
-              <span class="rank-num">3</span>
-              <span class="rank-name">Trazabilidad</span>
-              <span class="rank-grip">⋮⋮</span>
-            </li>
-            <li class="rank-item" draggable="true" data-value="Planeación y anticipación">
-              <span class="rank-num">4</span>
-              <span class="rank-name">Planeación y anticipación</span>
-              <span class="rank-grip">⋮⋮</span>
-            </li>
-          </ul>
+          <label class="q-label">Ordena por prioridad — elige del 1 al 4 para cada ítem (1 = mayor prioridad).</label>
+          <p class="rank-help">Cada número solo puede usarse una vez; si eliges uno ya asignado, se intercambian automáticamente.</p>
+          <div class="rank-priority-list" id="rank-priority-list">
+            <div class="rank-priority-row" data-q24-value="Visibilidad en tiempo real">
+              <span class="rank-priority-name" id="q24-lbl-visibilidad">Visibilidad en tiempo real</span>
+              <select class="select rank-priority-select" id="q24_pri_visibilidad" name="q24_pri_visibilidad" aria-labelledby="q24-lbl-visibilidad">
+                <option value="1" selected>1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+              </select>
+            </div>
+            <div class="rank-priority-row" data-q24-value="Calidad del dato">
+              <span class="rank-priority-name" id="q24-lbl-calidad">Calidad del dato</span>
+              <select class="select rank-priority-select" id="q24_pri_calidad" name="q24_pri_calidad" aria-labelledby="q24-lbl-calidad">
+                <option value="1">1</option>
+                <option value="2" selected>2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+              </select>
+            </div>
+            <div class="rank-priority-row" data-q24-value="Trazabilidad">
+              <span class="rank-priority-name" id="q24-lbl-trazabilidad">Trazabilidad</span>
+              <select class="select rank-priority-select" id="q24_pri_trazabilidad" name="q24_pri_trazabilidad" aria-labelledby="q24-lbl-trazabilidad">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3" selected>3</option>
+                <option value="4">4</option>
+              </select>
+            </div>
+            <div class="rank-priority-row" data-q24-value="Planeación y anticipación">
+              <span class="rank-priority-name" id="q24-lbl-planeacion">Planeación y anticipación</span>
+              <select class="select rank-priority-select" id="q24_pri_planeacion" name="q24_pri_planeacion" aria-labelledby="q24-lbl-planeacion">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4" selected>4</option>
+              </select>
+            </div>
+          </div>
         </div>
 
         <div class="q">
@@ -917,50 +927,37 @@
   });
 
   // ============================================================
-  // RANKING (Q24) — drag & drop
+  // RANKING (Q24) — selects 1–4 sin repetir (intercambio al conflicto)
   // ============================================================
-  const rankList = document.getElementById('rank-list');
-  let draggedItem = null;
-  rankList.querySelectorAll('.rank-item').forEach(item=>{
-    item.addEventListener('dragstart', e=>{
-      draggedItem = item;
-      item.classList.add('dragging');
-      e.dataTransfer.effectAllowed = 'move';
-      try { e.dataTransfer.setData('text/plain', item.dataset.value); } catch(_) {}
+  const rankPriorityList = document.getElementById('rank-priority-list');
+  function syncQ24PrevRanks(){
+    rankPriorityList.querySelectorAll('.rank-priority-select').forEach(sel=>{
+      sel.dataset.prevRank = sel.value;
     });
-    item.addEventListener('dragend', ()=>{
-      item.classList.remove('dragging');
-      rankList.querySelectorAll('.rank-item').forEach(i=>i.classList.remove('over'));
-      renumberRanks();
-    });
-    item.addEventListener('dragover', e=>{
-      e.preventDefault();
-      if (!draggedItem || draggedItem===item) return;
-      const rect = item.getBoundingClientRect();
-      const after = (e.clientY - rect.top) > rect.height/2;
-      item.parentNode.insertBefore(draggedItem, after ? item.nextSibling : item);
-    });
-    item.addEventListener('dragenter', ()=>{ if (draggedItem && draggedItem!==item) item.classList.add('over'); });
-    item.addEventListener('dragleave', ()=>item.classList.remove('over'));
+  }
+  syncQ24PrevRanks();
+  rankPriorityList.addEventListener('focusin', e=>{
+    const sel = e.target.closest('.rank-priority-select');
+    if (sel) sel.dataset.prevRank = sel.value;
   });
-  // Touch fallback (basic): tap to move up/down via long-press is complex; instead allow buttons via keyboard.
-  rankList.querySelectorAll('.rank-item').forEach(item=>{
-    item.tabIndex = 0;
-    item.addEventListener('keydown', e=>{
-      if (e.key === 'ArrowUp' && item.previousElementSibling){
-        item.parentNode.insertBefore(item, item.previousElementSibling);
-        renumberRanks(); item.focus(); e.preventDefault();
-      }
-      if (e.key === 'ArrowDown' && item.nextElementSibling){
-        item.parentNode.insertBefore(item.nextElementSibling, item);
-        renumberRanks(); item.focus(); e.preventDefault();
-      }
+  rankPriorityList.querySelectorAll('.rank-priority-select').forEach(sel=>{
+    sel.addEventListener('change', ()=>{
+      const newVal = sel.value;
+      const oldVal = sel.dataset.prevRank;
+      const dup = [...rankPriorityList.querySelectorAll('.rank-priority-select')].find(s=>s!==sel && s.value===newVal);
+      if (dup && oldVal !== undefined) dup.value = oldVal;
+      sel.dataset.prevRank = newVal;
+      syncQ24PrevRanks();
     });
   });
-  function renumberRanks(){
-    rankList.querySelectorAll('.rank-item').forEach((it,i)=>{
-      it.querySelector('.rank-num').textContent = i+1;
+  function getQ24Ranking(){
+    const rows = [...rankPriorityList.querySelectorAll('.rank-priority-row')];
+    const pairs = rows.map(row=>{
+      const sel = row.querySelector('.rank-priority-select');
+      return { value: row.dataset.q24Value, rank: Number(sel.value) };
     });
+    pairs.sort((a,b)=>a.rank-b.rank);
+    return pairs.map(p=>p.value);
   }
 
   // ============================================================
@@ -1053,8 +1050,8 @@
      'q17_gastos_no_autorizados','q18_confianza_info','q19_gobierno_corp']
       .forEach(k => data[k] = Number(fd.get(k) ?? 5));
 
-    // Ranking
-    data.q24_ranking = Array.from(rankList.querySelectorAll('.rank-item')).map(i=>i.dataset.value);
+    // Ranking (orden por prioridad 1…4)
+    data.q24_ranking = getQ24Ranking();
 
     // Cleanup conditionals not visible
     if (data.finanzas_internas !== 'Sí'){ data.subareas = []; data.otra_subarea = ''; }

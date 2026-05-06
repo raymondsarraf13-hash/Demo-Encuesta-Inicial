@@ -1,0 +1,4 @@
+Encuesta Inicial Comentarios:
+
+- Revisar problema que tiene dani en la última pregunta
+- Enviar un email de confirmación al usuario que llenó la información con aviso de completado y estaremos en contacto pronto.
